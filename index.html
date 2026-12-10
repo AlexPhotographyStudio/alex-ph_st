@@ -4,147 +4,800 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" href="assets/alex-photography-studio.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#080808">
   <meta name="description" content="Alex Photography Studio™ — fotografia, escrits, poesia i projectes creatius.">
   <title>Alex Photography Studio™ — Àlex Gálvez</title>
+
   <style>
     :root {
-      --paper: #ffffff; --ink: #171715; --muted: #6b6b6b;
-      --line: rgba(23,23,21,.14); --accent: #b68d5d; --white: #ffffff;
-      --soft: #f3f3f3; --soft-2: #ececec;
-      --serif: Georgia, "Times New Roman", serif;
+      --paper: #ffffff;
+      --ink: #080808;
+      --muted: #666666;
+      --line: #e7e7e7;
+      --soft: #f5f5f5;
+      --soft-2: #eeeeee;
+      --white: #ffffff;
       --sans: Inter, "Helvetica Neue", Arial, sans-serif;
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 130px; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 150px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+    }
+
     body.loading { overflow: hidden; }
-    a { color: inherit; text-decoration: none; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     button { font: inherit; }
 
-    /* INTRO — la sortida és controlada per JS perquè vagi sincronitzada amb la web */
+    /* INTRO */
+
     .intro {
-      position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
-      background: var(--paper); pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      pointer-events: none;
       transition: opacity .9s ease, visibility 0s linear .9s;
     }
-    .intro.hide { opacity: 0; visibility: hidden; }
-    .intro-inner { text-align: center; animation: introMark 1s cubic-bezier(.2,.7,.2,1) both; transition: transform .9s ease; }
-    .intro.hide .intro-inner { transform: translateY(-14px) scale(1.02); }
-    .intro-word { font-size: clamp(3.5rem, 14vw, 8.5rem); font-weight: 800; letter-spacing: -.09em; line-height: .9; }
-    .intro-sub { margin-top: 18px; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; }
-    @keyframes introMark { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .intro.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-inner {
+      text-align: center;
+      animation: introMark 1s cubic-bezier(.2,.7,.2,1) both;
+      transition: transform .9s ease;
+    }
+
+    .intro.hide .intro-inner {
+      transform: translateY(-14px) scale(1.02);
+    }
+
+    .intro-word {
+      font-size: clamp(3.5rem, 14vw, 8.5rem);
+      font-weight: 850;
+      letter-spacing: -.09em;
+      line-height: .9;
+    }
+
+    .intro-sub {
+      margin-top: 18px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    @keyframes introMark {
+      from { opacity: 0; transform: translateY(18px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* CAPÇALERA */
 
     .site-header {
-      position: sticky; top: 0; z-index: 50; display: flex; align-items: center;
-      justify-content: space-between; gap: 24px; padding: 12px clamp(18px, 5vw, 72px);
-      background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
-      opacity: 0; transform: translateY(-16px); transition: opacity .9s ease .2s, transform .9s cubic-bezier(.2,.7,.2,1) .2s;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      min-height: 150px;
+      padding: 8px clamp(18px, 5vw, 75px);
+      background: #080808;
+      border-bottom: 1px solid #252525;
+      opacity: 0;
+      transform: translateY(-16px);
+      transition: opacity .9s ease .2s,
+                  transform .9s cubic-bezier(.2,.7,.2,1) .2s;
     }
-    body.ready .site-header { opacity: 1; transform: none; }
-    .brand { display: flex; align-items: center; gap: 18px; min-width: 180px; }
-    .brand img { width: 104px; height: 104px; object-fit: contain; mix-blend-mode: multiply; flex-shrink: 0; }
-    .brand-name { font-weight: 800; letter-spacing: -.055em; font-size: 1.2rem; }
-    .brand-small { display: block; margin-top: 4px; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
-    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
-    nav a { padding: 10px 12px; border-radius: 99px; font-size: .78rem; transition: background .25s, color .25s; }
-    nav a:hover, nav a:focus-visible { background: var(--ink); color: var(--white); outline: none; }
-    .hero { min-height: min(790px, calc(100svh - 128px)); display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(28px, 6vw, 90px); align-items: center; padding: clamp(38px, 7vw, 100px) clamp(20px, 8vw, 120px); }
-    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .23em; text-transform: uppercase; }
-    h1 { margin: 20px 0; font-family: var(--serif); font-size: clamp(3.5rem, 7.5vw, 7.5rem); font-weight: 400; letter-spacing: -.07em; line-height: .9; }
-    .hero-copy p { max-width: 460px; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 19px; border: 1px solid var(--ink); border-radius: 99px; font-size: .82rem; transition: transform .25s, background .25s, color .25s; }
-    .button:hover { transform: translateY(-3px); background: var(--ink); color: var(--white); }
-    .button.dark { background: var(--ink); color: var(--white); }
-    .button.dark:hover { background: var(--accent); border-color: var(--accent); }
-    .hero-visual { position: relative; min-width: 0; }
-    .slideshow { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 650px; background: var(--soft); border-radius: 3px; }
-    .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.045); transition: opacity 1s ease, transform 6s ease; }
-    .slide.active { opacity: 1; transform: scale(1); }
-    .photo-note { position: absolute; right: -16px; bottom: 24px; background: var(--paper); padding: 14px 18px; font-family: var(--serif); font-size: 1.05rem; box-shadow: 0 12px 40px #0000001a; }
-    .slide-dots { display: flex; gap: 8px; justify-content: center; padding-top: 17px; }
-    .slide-dots button { width: 8px; height: 8px; border: 0; padding: 0; border-radius: 50%; background: #d0d0d0; cursor: pointer; }
-    .slide-dots button[aria-current="true"] { background: var(--ink); transform: scale(1.25); }
-    .section { padding: clamp(72px, 10vw, 140px) clamp(20px, 8vw, 120px); border-top: 1px solid var(--line); }
-    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 35px; align-items: start; margin-bottom: 48px; }
-    .section-number { color: var(--accent); font-size: .75rem; letter-spacing: .2em; }
-    h2 { margin: 10px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2.7rem, 5.7vw, 5.5rem); letter-spacing: -.06em; line-height: .98; }
-    .section-intro { max-width: 560px; margin: 8px 0 0; color: var(--muted); line-height: 1.85; }
-    .writing-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-    .writing-card { padding: clamp(24px, 4vw, 42px); min-height: 245px; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; transition: background .3s, transform .3s, box-shadow .3s; }
-    .writing-card:hover { background: #fff; transform: translateY(-5px); box-shadow: 0 16px 40px #0000000f; }
-    .writing-card .tag { color: var(--accent); font-size: .7rem; text-transform: uppercase; letter-spacing: .17em; }
-    .writing-card h3 { margin: 26px 0 12px; font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.7rem); font-weight: 400; }
-    .writing-card p { color: var(--muted); line-height: 1.7; }
-    .text-link { width: fit-content; margin-top: 18px; border-bottom: 1px solid var(--accent); padding-bottom: 5px; font-size: .82rem; }
-    .photo-grid { display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 14px; align-items: start; }
-    .photo-tile { margin: 0; overflow: hidden; background: var(--soft); }
+
+    body.ready .site-header {
+      opacity: 1;
+      transform: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* LOGO NOU: PNG TRANSPARENT I MÉS GRAN */
+
+    .brand img {
+      display: block;
+      width: 210px;
+      height: 130px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: block;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+
+    .brand-small {
+      display: block;
+      margin-top: 6px;
+      color: #aaaaaa;
+      font-size: .66rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    /* MENÚ HAMBURGUESA */
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      padding: 10px;
+      border: 1px solid #444444;
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      transition: background .25s, border-color .25s;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible {
+      background: #222222;
+      border-color: #ffffff;
+      outline: none;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background: #ffffff;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    .site-header.menu-open .menu-toggle span:first-child {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .site-header.menu-open .menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .site-header.menu-open .menu-toggle span:last-child {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* MENÚ DESPLEGABLE */
+
+    .menu-panel {
+      position: absolute;
+      top: 100%;
+      right: clamp(18px, 5vw, 75px);
+      width: min(340px, calc(100vw - 36px));
+      padding: 14px;
+      background: #080808;
+      border: 1px solid #333333;
+      border-top: 1px solid #555555;
+      box-shadow: 0 18px 40px #00000030;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity .25s ease,
+                  transform .25s ease,
+                  visibility .25s ease;
+    }
+
+    .site-header.menu-open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .menu-heading {
+      padding: 12px 14px 15px;
+      color: #777777;
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .menu-panel nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .menu-panel nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 14px;
+      color: #ffffff;
+      font-size: .88rem;
+      font-weight: 600;
+      border-radius: 2px;
+      transition: background .2s, padding .2s;
+    }
+
+    .menu-panel nav a span {
+      color: #777777;
+      font-size: .72rem;
+    }
+
+    .menu-panel nav a:hover,
+    .menu-panel nav a:focus-visible {
+      background: #252525;
+      padding-left: 20px;
+      outline: none;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      min-height: min(790px, calc(100svh - 150px));
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: clamp(28px, 6vw, 90px);
+      align-items: center;
+      padding: clamp(38px, 7vw, 100px) clamp(20px, 8vw, 120px);
+    }
+
+    .eyebrow {
+      color: #555555;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-family: var(--sans);
+      font-size: clamp(3.5rem, 7.5vw, 7.5rem);
+      font-weight: 850;
+      letter-spacing: -.085em;
+      line-height: .91;
+    }
+
+    .hero-copy p {
+      max-width: 460px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 19px;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      font-size: .82rem;
+      font-weight: 650;
+      transition: transform .25s, background .25s, color .25s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .button.dark {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .button.dark:hover { background: #333333; }
+
+    .hero-visual {
+      position: relative;
+      min-width: 0;
+    }
+
+    /* CARRUSEL */
+
+    .slideshow {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      max-height: 650px;
+      background: var(--soft);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.045);
+      transition: opacity 1s ease, transform 6s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .photo-note {
+      position: absolute;
+      right: -16px;
+      bottom: 24px;
+      background: #ffffff;
+      color: #080808;
+      padding: 14px 18px;
+      font-size: .88rem;
+      font-weight: 650;
+      box-shadow: 0 12px 40px #0000001a;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      padding-top: 17px;
+    }
+
+    .slide-dots button {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      padding: 0;
+      border-radius: 50%;
+      background: #cccccc;
+      cursor: pointer;
+    }
+
+    .slide-dots button[aria-current="true"] {
+      background: #080808;
+      transform: scale(1.3);
+    }
+
+    /* SECCIONS */
+
+    .section {
+      padding: clamp(72px, 10vw, 140px) clamp(20px, 8vw, 120px);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 35px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .section-number {
+      color: #666666;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .2em;
+    }
+
+    h2 {
+      margin: 10px 0 0;
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: clamp(2.7rem, 5.7vw, 5.5rem);
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    .section-intro {
+      max-width: 560px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    /* ESCRITS I POESIA */
+
+    .writing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .writing-card {
+      padding: clamp(24px, 4vw, 42px);
+      min-height: 245px;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .3s, transform .3s, box-shadow .3s;
+    }
+
+    .writing-card:hover {
+      background: #fafafa;
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px #0000000f;
+    }
+
+    .writing-card .tag {
+      color: #666666;
+      font-size: .7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+    }
+
+    .writing-card h3 {
+      margin: 26px 0 12px;
+      font-size: clamp(1.7rem, 3vw, 2.7rem);
+      font-weight: 750;
+      letter-spacing: -.055em;
+    }
+
+    .writing-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .text-link {
+      width: fit-content;
+      margin-top: 18px;
+      border-bottom: 1px solid #080808;
+      padding-bottom: 5px;
+      font-size: .82rem;
+      font-weight: 650;
+    }
+
+    /* FOTOGRAFIA */
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .photo-tile {
+      margin: 0;
+      overflow: hidden;
+      background: var(--soft);
+    }
+
     .photo-tile:nth-child(2) { margin-top: 70px; }
     .photo-tile:nth-child(3) { margin-top: 28px; }
-    .photo-tile img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .8s; }
+
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      transition: transform .8s;
+    }
+
     .photo-tile:hover img { transform: scale(1.04); }
-    .photo-tile figcaption { padding: 12px 3px 5px; color: var(--muted); font-size: .78rem; }
-    .collab-band { margin-top: 42px; padding: clamp(26px, 5vw, 55px); background: var(--soft); display: flex; justify-content: space-between; align-items: center; gap: 28px; }
-    .collab-band h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 3rem); }
-    .collab-band p { max-width: 520px; margin: 0; color: var(--muted); line-height: 1.7; }
-    .services { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
-    .service { border-top: 1px solid var(--ink); padding: 24px 10px 10px 0; }
-    .service .index { color: var(--accent); font-size: .75rem; letter-spacing: .15em; }
-    .service h3 { font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2.3rem); font-weight: 400; margin: 26px 0 12px; }
-    .service p { color: var(--muted); line-height: 1.75; }
-    .contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: clamp(30px, 6vw, 70px); background: var(--ink); color: var(--paper); }
+
+    .photo-tile figcaption {
+      padding: 12px 3px 5px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    /* COL·LABORACIONS */
+
+    .collab-band {
+      margin-top: 42px;
+      padding: clamp(26px, 5vw, 55px);
+      background: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .collab-band h3 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .collab-band p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* SERVEIS */
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .service {
+      border-top: 2px solid var(--ink);
+      padding: 24px 10px 10px 0;
+    }
+
+    .service .index {
+      color: #666666;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+    }
+
+    .service h3 {
+      font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      margin: 26px 0 12px;
+    }
+
+    .service p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* CONTACTE */
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding: clamp(30px, 6vw, 70px);
+      background: #080808;
+      color: #ffffff;
+    }
+
     .contact-panel h2 { max-width: 600px; }
-    .contact-panel p { color: #d0d0d0; line-height: 1.8; }
-    .contact-panel .button { border-color: var(--paper); }
-    .contact-panel .button:hover { background: var(--paper); color: var(--ink); }
-    footer { padding: 34px clamp(20px, 8vw, 120px); display: flex; align-items: end; justify-content: space-between; gap: 25px; color: var(--muted); font-size: .78rem; }
-    footer strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: .95rem; }
+
+    .contact-panel p {
+      color: #cccccc;
+      line-height: 1.8;
+    }
+
+    .contact-panel .eyebrow {
+      color: #ffffff;
+    }
+
+    .contact-panel .button {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .contact-panel .button:hover {
+      background: #ffffff;
+      color: #080808;
+    }
+
+    /* PEU DE PÀGINA */
+
+    footer {
+      padding: 34px clamp(20px, 8vw, 120px);
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    footer strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: .95rem;
+    }
+
     footer p { margin: 5px 0; }
 
-    /* Aparició: només s'activa quan la intro marxa (body.ready), tot en una sola seqüència */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal.delay-1 { transition-delay: .12s; } .reveal.delay-2 { transition-delay: .24s; }
+    footer a { border-bottom: 1px solid #cccccc; }
+
+    /* ANIMACIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease,
+                  transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.delay-1 { transition-delay: .12s; }
+    .reveal.delay-2 { transition-delay: .24s; }
+
     #inici .reveal { transition-delay: .25s; }
     #inici .reveal.delay-1 { transition-delay: .4s; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-      .reveal { opacity: 1; transform: none; }
-      .site-header { opacity: 1; transform: none; }
-    }
+    /* TABLETS */
+
     @media (max-width: 800px) {
-      html { scroll-padding-top: 150px; }
-      .site-header { align-items: flex-start; flex-direction: column; gap: 6px; padding: 10px 18px; }
-      .brand img { width: 80px; height: 80px; }
-      .brand { gap: 14px; }
-      nav { justify-content: flex-start; width: 100%; gap: 2px; }
-      nav a { padding: 9px 10px; font-size: .72rem; }
-      .hero { grid-template-columns: 1fr; padding-top: 58px; }
-      .hero-visual { max-width: 600px; width: 100%; margin: 0 auto; }
+      html { scroll-padding-top: 112px; }
+
+      .site-header {
+        min-height: 112px;
+        padding: 7px 18px;
+      }
+
+      .brand { gap: 12px; }
+
+      .brand img {
+        width: 155px;
+        height: 98px;
+      }
+
+      .brand-name { font-size: 1rem; }
+
+      .brand-small { font-size: .57rem; }
+
+      .menu-toggle {
+        width: 48px;
+        height: 48px;
+      }
+
+      .menu-panel { right: 18px; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 58px;
+      }
+
+      .hero-visual {
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
       .slideshow { aspect-ratio: 4 / 3; }
-      .photo-note { right: 8px; bottom: 12px; }
-      .section-head { grid-template-columns: 1fr; gap: 18px; }
-      .photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .photo-tile:nth-child(2), .photo-tile:nth-child(3) { margin-top: 0; }
-      .photo-tile:nth-child(3) { grid-column: span 2; width: 70%; }
-      .services { grid-template-columns: 1fr; gap: 25px; }
+
+      .photo-note {
+        right: 8px;
+        bottom: 12px;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .photo-tile:nth-child(2),
+      .photo-tile:nth-child(3) { margin-top: 0; }
+
+      .photo-tile:nth-child(3) {
+        grid-column: span 2;
+        width: 70%;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
       .contact-panel { grid-template-columns: 1fr; }
-      footer { align-items: flex-start; flex-direction: column; }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
+
+    /* MÒBILS */
+
     @media (max-width: 480px) {
       .writing-grid { grid-template-columns: 1fr; }
+
       .photo-grid { gap: 9px; }
+
       .photo-tile:nth-child(3) { width: 100%; }
-      .collab-band { align-items: flex-start; flex-direction: column; }
+
+      .collab-band {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .hero-actions .button { width: 100%; }
-      .brand img { width: 72px; height: 72px; }
-      .brand-name { font-size: 1.05rem; }
+
+      .brand img {
+        width: 112px;
+        height: 76px;
+      }
+
+      .brand-name { font-size: .91rem; }
+
+      .brand-small {
+        font-size: .53rem;
+        letter-spacing: .1em;
+      }
+
+      .site-header { min-height: 96px; }
+
+      .menu-toggle {
+        width: 44px;
+        height: 44px;
+      }
+
+      .menu-toggle span { width: 21px; }
     }
+
+    /* ACCESSIBILITAT */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .site-header {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
   </style>
 </head>
+
 <body class="loading">
+
+  <!-- INTRODUCCIÓ -->
+
   <div class="intro" aria-hidden="true">
     <div class="intro-inner">
       <div class="intro-word">alex.</div>
@@ -152,176 +805,543 @@
     </div>
   </div>
 
+  <!-- CAPÇALERA -->
+
   <header class="site-header">
-    <a class="brand" href="#inici" aria-label="Alex Photography Studio™, inici">
-      <img src="assets/logo.jpeg" alt="Logotip d'Alex Photography Studio™">
-      <span><span class="brand-name">Alex Photography Studio™</span><span class="brand-small">Photography · Words · Ideas</span></span>
+
+    <a class="brand" href="#inici"
+       aria-label="Alex Photography Studio™, inici">
+
+      <img src="assets/logo-Photoroom.png"
+           alt="Logotip d'Alex Photography Studio™">
+
+      <span>
+        <span class="brand-name">Alex Photography Studio™</span>
+        <span class="brand-small">Photography · Words · Ideas</span>
+      </span>
+
     </a>
-    <nav aria-label="Navegació principal">
-      <a href="#escrits">Escrits</a>
-      <a href="#poesia">Poesia</a>
-      <a href="#fotografia">Fotografia</a>
-      <a href="#serveis">Serveis</a>
-      <a href="#contacte">Contacte</a>
-    </nav>
+
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Obrir menú"
+            aria-expanded="false"
+            aria-controls="main-menu">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+    <div class="menu-panel" id="main-menu">
+
+      <div class="menu-heading">Navegació principal</div>
+
+      <nav aria-label="Navegació principal">
+        <a href="#escrits">Escrits <span>01</span></a>
+        <a href="#poesia">Poesia <span>02</span></a>
+        <a href="#fotografia">Fotografia <span>03</span></a>
+        <a href="#serveis">Serveis <span>04</span></a>
+        <a href="#contacte">Contacte <span>05</span></a>
+      </nav>
+
+    </div>
+
   </header>
 
   <main>
+
+    <!-- INICI -->
+
     <section class="hero" id="inici">
+
       <div class="hero-copy reveal">
+
         <div class="eyebrow">Una mirada, moltes històries</div>
+
         <h1>Moments<br>que parlen.</h1>
-        <p>Un espai creatiu on conviuen la fotografia, les paraules i les idees. Un lloc per compartir mirades, descobrir històries i donar vida a nous projectes.</p>
+
+        <p>
+          Un espai creatiu on conviuen la fotografia, les paraules i les idees.
+          Un lloc per compartir mirades, descobrir històries i donar vida a nous projectes.
+        </p>
+
         <div class="hero-actions">
-          <a class="button dark" href="#fotografia">Descobreix la fotografia <span aria-hidden="true">↘</span></a>
-          <a class="button" href="#escrits">Explora el contingut</a>
+
+          <a class="button dark" href="#fotografia">
+            Descobreix la fotografia <span aria-hidden="true">↘</span>
+          </a>
+
+          <a class="button" href="#escrits">
+            Explora el contingut
+          </a>
+
         </div>
+
       </div>
+
       <div class="hero-visual reveal delay-1">
+
         <div class="slideshow" aria-label="Galeria de fotografies">
-          <img class="slide active" src="assets/esglesia.jpg" alt="Campanar i església sota el cel blau">
-          <img class="slide" src="assets/bellmunt.jpg" alt="Santuari de muntanya envoltat de paisatge">
-          <img class="slide" src="assets/saltant.jpg" alt="Salt d'aigua entre roques i vegetació">
-          <img class="slide" src="assets/pont.jpg" alt="Pont de pedra sobre un rierol">
+
+          <img class="slide active"
+               src="assets/esglesia.jpg"
+               alt="Campanar i església sota el cel blau">
+
+          <img class="slide"
+               src="assets/bellmunt.jpg"
+               alt="Santuari de muntanya envoltat de paisatge">
+
+          <img class="slide"
+               src="assets/saltant.jpg"
+               alt="Salt d'aigua entre roques i vegetació">
+
+          <img class="slide"
+               src="assets/pont.jpg"
+               alt="Pont de pedra sobre un rierol">
+
         </div>
+
         <div class="photo-note">Històries darrere la lent.</div>
+
         <div class="slide-dots" aria-label="Selecciona una fotografia">
           <button type="button" aria-label="Fotografia 1" aria-current="true"></button>
           <button type="button" aria-label="Fotografia 2" aria-current="false"></button>
           <button type="button" aria-label="Fotografia 3" aria-current="false"></button>
           <button type="button" aria-label="Fotografia 4" aria-current="false"></button>
         </div>
+
       </div>
+
     </section>
+
+    <!-- ESCRITS I POESIA -->
 
     <section class="section" id="escrits">
+
       <div class="section-head reveal">
-        <div><div class="section-number">01 / PARAULES</div><h2>Escrits<br>amb intenció.</h2></div>
-        <p class="section-intro">Les paraules també poden capturar moments. Aquest espai és per a reflexions, relats i textos que mereixen ser llegits sense pressa. Més endavant, aquí hi podràs publicar els teus escrits i els de les persones que vulguin col·laborar.</p>
+
+        <div>
+          <div class="section-number">01 / PARAULES</div>
+          <h2>Escrits<br>amb intenció.</h2>
+        </div>
+
+        <p class="section-intro">
+          Les paraules també poden capturar moments. Aquest espai és per a reflexions,
+          relats i textos que mereixen ser llegits sense pressa. Més endavant, aquí hi
+          podràs publicar els teus escrits i els de les persones que vulguin col·laborar.
+        </p>
+
       </div>
+
       <div class="writing-grid">
+
         <article class="writing-card reveal">
-          <div><div class="tag">Relats · Reflexions</div><h3>Un espai per explicar</h3><p>Històries personals, idees i petits fragments de vida que troben el seu lloc a través de les paraules.</p></div>
-          <a class="text-link" href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Escrits">Proposa un escrit ↗</a>
+
+          <div>
+            <div class="tag">Relats · Reflexions</div>
+            <h3>Un espai per explicar</h3>
+            <p>
+              Històries personals, idees i petits fragments de vida que troben
+              el seu lloc a través de les paraules.
+            </p>
+          </div>
+
+          <a class="text-link"
+             href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Escrits">
+            Proposa un escrit ↗
+          </a>
+
         </article>
+
         <article class="writing-card reveal delay-1" id="poesia">
-          <div><div class="tag">02 / POESIA</div><h3>Paraules que ressonen.</h3><p>Poemes, versos i emocions posats sobre paper. Un racó per a la poesia pròpia i per a les veus que vulguin compartir-la.</p></div>
-          <a class="text-link" href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Poesia">Comparteix poesia ↗</a>
+
+          <div>
+            <div class="tag">02 / POESIA</div>
+            <h3>Paraules que ressonen.</h3>
+            <p>
+              Poemes, versos i emocions posats sobre paper. Un racó per a la poesia
+              pròpia i per a les veus que vulguin compartir-la.
+            </p>
+          </div>
+
+          <a class="text-link"
+             href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Poesia">
+            Comparteix poesia ↗
+          </a>
+
         </article>
+
       </div>
+
     </section>
+
+    <!-- FOTOGRAFIA -->
 
     <section class="section" id="fotografia">
+
       <div class="section-head reveal">
-        <div><div class="section-number">03 / FOTOGRAFIA</div><h2>Mirar més<br>enllà.</h2></div>
-        <p class="section-intro">Paisatges, racons, arquitectura i instants que sovint passen desapercebuts. La galeria anirà creixent amb fotografies pròpies i, si t'hi animes, també amb imatges de persones que vulguin participar-hi.</p>
+
+        <div>
+          <div class="section-number">03 / FOTOGRAFIA</div>
+          <h2>Mirar més<br>enllà.</h2>
+        </div>
+
+        <p class="section-intro">
+          Paisatges, racons, arquitectura i instants que sovint passen desapercebuts.
+          La galeria anirà creixent amb fotografies pròpies i, si t'hi animes,
+          també amb imatges de persones que vulguin participar-hi.
+        </p>
+
       </div>
+
       <div class="photo-grid">
-        <figure class="photo-tile reveal"><img src="assets/esglesia.jpg" alt="Església i campanar" loading="lazy"><figcaption>Arquitectura · Detalls del poble</figcaption></figure>
-        <figure class="photo-tile reveal delay-1"><img src="assets/saltant.jpg" alt="Salt d'aigua enmig de la natura" loading="lazy"><figcaption>Natura · Aigua i moviment</figcaption></figure>
-        <figure class="photo-tile reveal delay-2"><img src="assets/pont.jpg" alt="Pont antic de pedra" loading="lazy"><figcaption>Patrimoni · Històries de pedra</figcaption></figure>
+
+        <figure class="photo-tile reveal">
+          <img src="assets/esglesia.jpg"
+               alt="Església i campanar"
+               loading="lazy">
+          <figcaption>Arquitectura · Detalls del poble</figcaption>
+        </figure>
+
+        <figure class="photo-tile reveal delay-1">
+          <img src="assets/saltant.jpg"
+               alt="Salt d'aigua enmig de la natura"
+               loading="lazy">
+          <figcaption>Natura · Aigua i moviment</figcaption>
+        </figure>
+
+        <figure class="photo-tile reveal delay-2">
+          <img src="assets/pont.jpg"
+               alt="Pont antic de pedra"
+               loading="lazy">
+          <figcaption>Patrimoni · Històries de pedra</figcaption>
+        </figure>
+
       </div>
+
       <div class="collab-band reveal">
-        <div><h3>La teva mirada també hi té lloc.</h3><p>Vols compartir una fotografia a la web? Envia'm un missatge amb la imatge, el títol i el nom o pseudònim que vols que hi aparegui. La publicació es farà amb el teu consentiment.</p></div>
-        <a class="button dark" href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20fotogr%C3%A0fica">Envia la teva foto ↗</a>
+
+        <div>
+          <h3>La teva mirada també hi té lloc.</h3>
+          <p>
+            Vols compartir una fotografia a la web? Envia'm un missatge amb la imatge,
+            el títol i el nom o pseudònim que vols que hi aparegui.
+            La publicació es farà amb el teu consentiment.
+          </p>
+        </div>
+
+        <a class="button dark"
+           href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20fotogr%C3%A0fica">
+          Envia la teva foto ↗
+        </a>
+
       </div>
+
     </section>
+
+    <!-- SERVEIS -->
 
     <section class="section" id="serveis">
+
       <div class="section-head reveal">
-        <div><div class="section-number">04 / PROJECTES I ENCÀRRECS</div><h2>Petites idees,<br>fetes realitat.</h2></div>
-        <p class="section-intro">A banda de la fotografia, també preparo alguns encàrrecs creatius personalitzats. És un petit projecte independent, fet a petita escala i amb ganes de crear coses úniques.</p>
+
+        <div>
+          <div class="section-number">04 / PROJECTES I ENCÀRRECS</div>
+          <h2>Petites idees,<br>fetes realitat.</h2>
+        </div>
+
+        <p class="section-intro">
+          A banda de la fotografia, també preparo alguns encàrrecs creatius personalitzats.
+          És un petit projecte independent, fet a petita escala i amb ganes de crear
+          coses úniques.
+        </p>
+
       </div>
+
       <div class="services">
-        <article class="service reveal"><div class="index">01 — PERSONALITZACIÓ</div><h3>Tasses personalitzades</h3><p>Idees, noms, fotografies o dissenys especials per convertir una tassa en un detall personal.</p></article>
-        <article class="service reveal delay-1"><div class="index">02 — PETITS DETALLS</div><h3>Clauers</h3><p>Clauers personalitzats per regalar, recordar un moment o portar un disseny sempre a prop.</p></article>
-        <article class="service reveal delay-2"><div class="index">03 — EDICIÓ</div><h3>Edició de fotografies</h3><p>Ajustos i retocs d'imatges per donar-los un acabat diferent o adaptar-los a una idea concreta.</p></article>
+
+        <article class="service reveal">
+          <div class="index">01 — PERSONALITZACIÓ</div>
+          <h3>Tasses personalitzades</h3>
+          <p>
+            Idees, noms, fotografies o dissenys especials per convertir una tassa
+            en un detall personal.
+          </p>
+        </article>
+
+        <article class="service reveal delay-1">
+          <div class="index">02 — PETITS DETALLS</div>
+          <h3>Clauers</h3>
+          <p>
+            Clauers personalitzats per regalar, recordar un moment o portar
+            un disseny sempre a prop.
+          </p>
+        </article>
+
+        <article class="service reveal delay-2">
+          <div class="index">03 — EDICIÓ</div>
+          <h3>Edició de fotografies</h3>
+          <p>
+            Ajustos i retocs d'imatges per donar-los un acabat diferent
+            o adaptar-los a una idea concreta.
+          </p>
+        </article>
+
       </div>
-      <div style="margin-top:35px" class="reveal"><a class="button" href="mailto:galvezballesteros@gmail.com?subject=Consulta%20sobre%20enc%C3%A0rrec">Consulta un encàrrec ↗</a></div>
+
+      <div style="margin-top:35px" class="reveal">
+        <a class="button"
+           href="mailto:galvezballesteros@gmail.com?subject=Consulta%20sobre%20enc%C3%A0rrec">
+          Consulta un encàrrec ↗
+        </a>
+      </div>
+
     </section>
+
+    <!-- CONTACTE -->
 
     <section class="section" id="contacte">
+
       <div class="contact-panel reveal">
-        <div><div class="eyebrow">Parlem?</div><h2>Les bones idees comencen amb un missatge.</h2></div>
-        <div><p>Per col·laborar amb els escrits, compartir fotografies, consultar un encàrrec o simplement fer una pregunta, pots contactar amb mi directament per correu electrònic.</p><a class="button" href="mailto:galvezballesteros@gmail.com">Escriu-me un correu ↗</a></div>
+
+        <div>
+          <div class="eyebrow">Parlem?</div>
+          <h2>Les bones idees comencen amb un missatge.</h2>
+        </div>
+
+        <div>
+          <p>
+            Per col·laborar amb els escrits, compartir fotografies, consultar
+            un encàrrec o simplement fer una pregunta, pots contactar amb mi
+            directament per correu electrònic.
+          </p>
+
+          <a class="button" href="mailto:galvezballesteros@gmail.com">
+            Escriu-me un correu ↗
+          </a>
+        </div>
+
       </div>
+
     </section>
+
   </main>
 
+  <!-- PEU DE PÀGINA -->
+
   <footer>
+
     <div>
       <strong>Alex Photography Studio™</strong>
       <p>Àlex Gálvez · Fotografia · Escrits · Projectes creatius</p>
-      <p>Contacte: <a href="mailto:galvezballesteros@gmail.com">galvezballesteros@gmail.com</a></p>
-      <p>Instagram: <a href="https://www.instagram.com/alex_photography_studio/" target="_blank" rel="noopener noreferrer">@alex_photography_studio ↗</a></p>
+
+      <p>
+        Contacte:
+        <a href="mailto:galvezballesteros@gmail.com">
+          galvezballesteros@gmail.com
+        </a>
+      </p>
+
+      <p>
+        Instagram:
+        <a href="https://www.instagram.com/alex_photography_studio/"
+           target="_blank"
+           rel="noopener noreferrer">
+          @alex_photography_studio ↗
+        </a>
+      </p>
     </div>
+
     <div>
       <p>© 2026 Alex Photography Studio™. Tots els drets reservats.</p>
       <p>Les imatges i els continguts pertanyen als seus autors.</p>
       <p>Fet amb cura i creativitat.</p>
     </div>
+
   </footer>
 
   <script>
+
+    /* CARRUSEL */
+
     const slides = Array.from(document.querySelectorAll('.slide'));
     const dots = Array.from(document.querySelectorAll('.slide-dots button'));
+
     const revealItems = document.querySelectorAll('.reveal');
     const intro = document.querySelector('.intro');
+
     let currentSlide = 0;
     let slideshowTimer;
     let started = false;
 
     function showSlide(index) {
+
       currentSlide = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
-      dots.forEach((dot, i) => dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false'));
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.setAttribute(
+          'aria-current',
+          i === currentSlide ? 'true' : 'false'
+        );
+      });
+
     }
 
     function restartSlideshow() {
+
       clearInterval(slideshowTimer);
-      slideshowTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
+
+      slideshowTimer = setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 5000);
+
     }
 
-    dots.forEach((dot, index) => dot.addEventListener('click', () => {
-      showSlide(index);
-      restartSlideshow();
-    }));
+    dots.forEach((dot, index) => {
+
+      dot.addEventListener('click', () => {
+        showSlide(index);
+        restartSlideshow();
+      });
+
+    });
+
+
+    /* MENÚ HAMBURGUESA */
+
+    const header = document.querySelector('.site-header');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuPanel = document.querySelector('.menu-panel');
+    const menuLinks = menuPanel.querySelectorAll('a');
+
+    function closeMenu() {
+
+      header.classList.remove('menu-open');
+
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Obrir menú');
+
+    }
+
+    function toggleMenu() {
+
+      const isOpen = header.classList.toggle('menu-open');
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        isOpen ? 'true' : 'false'
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Tancar menú' : 'Obrir menú'
+      );
+
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', event => {
+
+      if (
+        header.classList.contains('menu-open') &&
+        !header.contains(event.target)
+      ) {
+        closeMenu();
+      }
+
+    });
+
+    document.addEventListener('keydown', event => {
+
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+
+    });
+
+
+    /* ANIMACIONS D'APARICIÓ */
 
     function startReveal() {
+
       if ('IntersectionObserver' in window) {
+
         const observer = new IntersectionObserver(entries => {
+
           entries.forEach(entry => {
+
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
               observer.unobserve(entry.target);
             }
+
           });
+
         }, { threshold: 0.12 });
-        revealItems.forEach(item => observer.observe(item));
+
+        revealItems.forEach(item => {
+          observer.observe(item);
+        });
+
       } else {
-        revealItems.forEach(item => item.classList.add('visible'));
+
+        revealItems.forEach(item => {
+          item.classList.add('visible');
+        });
+
       }
+
     }
 
-    // Seqüència única: la intro marxa, la capçalera, el contingut i la galeria entren alhora.
+
+    /* INICI DE LA WEB */
+
     function startSite() {
+
       if (started) return;
+
       started = true;
+
       intro.classList.add('hide');
+
       document.body.classList.remove('loading');
       document.body.classList.add('ready');
+
       startReveal();
       restartSlideshow();
+
     }
 
-    // Espera que tot estigui carregat i que la intro s'hagi vist un mínim de temps.
-    const minIntro = new Promise(resolve => setTimeout(resolve, 1700));
-    const pageLoaded = new Promise(resolve => {
-      if (document.readyState === 'complete') resolve();
-      else window.addEventListener('load', resolve);
+    const minIntro = new Promise(resolve => {
+      setTimeout(resolve, 1700);
     });
+
+    const pageLoaded = new Promise(resolve => {
+
+      if (document.readyState === 'complete') {
+        resolve();
+      } else {
+        window.addEventListener('load', resolve, { once: true });
+      }
+
+    });
+
     Promise.all([minIntro, pageLoaded]).then(startSite);
-    setTimeout(startSite, 5000); // seguretat si alguna imatge triga massa
+
+    setTimeout(startSite, 5000);
+
   </script>
+
 </body>
 </html>
