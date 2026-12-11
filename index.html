@@ -124,8 +124,6 @@
       min-width: 0;
     }
 
-    /* LOGO NOU: PNG TRANSPARENT I MÉS GRAN */
-
     .brand img {
       display: block;
       width: 210px;
@@ -612,6 +610,86 @@
       color: #080808;
     }
 
+    /* ALECS */
+
+    .alecs-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .alecs-banner {
+      display: block;
+      width: min(100%, 620px);
+      max-height: 210px;
+      object-fit: contain;
+      object-position: left center;
+      margin: 0 0 34px;
+    }
+
+    .alecs-bio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(110px, 16%, 165px);
+      align-items: center;
+      gap: clamp(24px, 4vw, 55px);
+    }
+
+    .alecs-bio-text p {
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin: 0 0 18px;
+    }
+
+    .alecs-bio-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .alecs-mark {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 165px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .alecs-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      margin-top: 42px;
+      padding: clamp(28px, 5vw, 55px);
+      background: #080808;
+      color: #ffffff;
+    }
+
+    .alecs-panel h3 {
+      margin: 0 0 9px;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .alecs-panel p {
+      max-width: 540px;
+      margin: 0;
+      color: #cccccc;
+      line-height: 1.75;
+    }
+
+    .alecs-panel .button {
+      flex-shrink: 0;
+      border-color: #ffffff;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .alecs-panel .button:hover {
+      background: #ffffff;
+      color: #080808;
+    }
+
     /* PEU DE PÀGINA */
 
     footer {
@@ -725,6 +803,19 @@
 
       .contact-panel { grid-template-columns: 1fr; }
 
+      .alecs-bio-layout {
+        grid-template-columns: minmax(0, 1fr) 105px;
+        gap: 20px;
+      }
+
+      .alecs-mark {
+        max-height: 110px;
+      }
+
+      .alecs-panel {
+        grid-template-columns: 1fr auto;
+      }
+
       footer {
         align-items: flex-start;
         flex-direction: column;
@@ -746,6 +837,27 @@
       }
 
       .hero-actions .button { width: 100%; }
+
+      .alecs-bio-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .alecs-mark {
+        width: 105px;
+        max-height: 105px;
+        justify-self: end;
+        margin-top: 4px;
+      }
+
+      .alecs-panel {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+
+      .alecs-banner {
+        max-height: 150px;
+        margin-bottom: 26px;
+      }
 
       .brand img {
         width: 112px;
@@ -845,6 +957,7 @@
         <a href="#fotografia">Fotografia <span>03</span></a>
         <a href="#serveis">Serveis <span>04</span></a>
         <a href="#contacte">Contacte <span>05</span></a>
+        <a href="#alecs">ALECS <span>06</span></a>
       </nav>
 
     </div>
@@ -1123,6 +1236,81 @@
             Escriu-me un correu ↗
           </a>
         </div>
+
+      </div>
+
+    </section>
+
+    <!-- ALECS -->
+
+    <section class="section" id="alecs">
+
+      <div class="section-head reveal">
+
+        <div>
+          <div class="section-number">06 / PROJECTES DIGITALS</div>
+          <h2>Una altra<br>manera de crear.</h2>
+        </div>
+
+        <p class="section-intro">
+          ALECS és la meva segona marca creativa, nascuda de la mateixa inquietud
+          per imaginar, dissenyar i donar forma a projectes propis, però centrada
+          en el món de Fortnite i la creació de mapes.
+        </p>
+
+      </div>
+
+      <div class="alecs-content reveal">
+
+        <img class="alecs-banner"
+             src="assets/logoalecs2-Photoroom.png"
+             alt="Logotip complet d'ALECS"
+             loading="lazy">
+
+        <div class="alecs-bio-layout">
+
+          <div class="alecs-bio-text">
+            <p>
+              Des d'ALECS desenvolupo mapes i experiències dins de Fortnite, des de
+              projectes inspirats en llocs reals fins a modes de joc propis. Entre
+              aquests projectes hi ha el mapa de Sant Pere de Torelló i, pròximament,
+              el de Vic.
+            </p>
+
+            <p>
+              També és l'espai des d'on comparteixo contingut i novetats sobre els
+              meus mapes, principalment en català. Tot i tenir una identitat pròpia,
+              ALECS forma part del mateix univers creatiu que Alex Photography Studio:
+              dues branques diferents, una mateixa persona i una mateixa manera
+              d'entendre la creativitat.
+            </p>
+          </div>
+
+          <img class="alecs-mark"
+               src="assets/logoalecs1-Photoroom.png"
+               alt="Símbol A d'ALECS"
+               loading="lazy">
+
+        </div>
+
+      </div>
+
+      <div class="alecs-panel reveal">
+
+        <div>
+          <h3>Descobreix ALECS.</h3>
+          <p>
+            Consulta els meus projectes, descobreix els mapes publicats i troba
+            totes les xarxes socials en un mateix lloc.
+          </p>
+        </div>
+
+        <a class="button"
+           href="https://linktr.ee/6dv5v2trd5"
+           target="_blank"
+           rel="noopener noreferrer">
+          Visita ALECS ↗
+        </a>
 
       </div>
 
