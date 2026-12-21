@@ -1540,5 +1540,47 @@
 
   </script>
 
+
+<!-- Assistent IA d'Alex Photography Studio -->
+<style>
+#alex-chat-button{position:fixed;right:22px;bottom:22px;z-index:9999;border:2px solid #111;background:#111;color:#fff;border-radius:999px;padding:14px 21px;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px #0003}
+#alex-chat{position:fixed;right:22px;bottom:84px;z-index:9999;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100vh - 118px));background:#fff;border:2px solid #111;display:none;flex-direction:column;box-shadow:0 18px 50px #0004;font-family:Arial,sans-serif;color:#111}
+#alex-chat.open{display:flex}
+#alex-chat .head{background:#111;color:#fff;padding:15px 17px;display:flex;justify-content:space-between;align-items:center}
+#alex-chat .head b{font-size:17px}#alex-chat .head small{display:block;color:#ddd;margin-top:3px}
+#alex-chat .close{background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
+#alex-chat .msgs{flex:1;overflow:auto;padding:15px;background:#f4f4f4}
+#alex-chat .msg{max-width:86%;padding:10px 12px;margin:0 0 9px;line-height:1.4;font-size:14px;white-space:pre-wrap}
+#alex-chat .bot{background:#fff;border:1px solid #bbb}#alex-chat .user{background:#111;color:#fff;margin-left:auto}
+#alex-chat .sug{display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px;border-top:1px solid #ddd;background:#fff}
+#alex-chat .sug button{border:1px solid #111;background:#fff;border-radius:999px;padding:6px 9px;cursor:pointer;font-size:13px}
+#alex-chat form{display:flex;border-top:2px solid #111}#alex-chat input{flex:1;border:0;padding:14px;font-size:15px;outline:none;min-width:0}
+#alex-chat form button{border:0;background:#111;color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
+@media(max-width:560px){#alex-chat{right:16px;bottom:78px}#alex-chat-button{right:16px;bottom:16px}}
+</style>
+<button id="alex-chat-button" aria-label="Obrir el xat">Pregunta'm</button>
+<section id="alex-chat" aria-label="Assistent d'Alex Photography Studio">
+<div class="head"><div><b>Assistent d'alex.</b><small>Serveis, productes i comandes</small></div><button class="close" id="alex-chat-close" aria-label="Tancar">×</button></div>
+<div class="msgs" id="alex-chat-msgs"></div>
+<div class="sug"><button>Quins serveis ofereixes?</button><button>Com faig una comanda?</button><button>Quines novetats hi ha a la web?</button></div>
+<form id="alex-chat-form"><input id="alex-chat-input" autocomplete="off" maxlength="500" placeholder="Escriu la teva pregunta..."><button>Enviar</button></form>
+</section>
+<script>
+(function(){
+const WORKER_URL="https://alex-web-chat.galvezballesteros6.workers.dev/";
+const chat=document.getElementById('alex-chat'),msgs=document.getElementById('alex-chat-msgs'),input=document.getElementById('alex-chat-input'),history=[];
+function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function ask(q){q=q.trim();if(!q)return;add(q,'user');input.value='';const wait=add('Un moment...','bot');
+try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history})});const d=await r.json();const reply=d.reply||"Ara mateix no puc respondre. Escriu a l'Àlex a galvezballesteros@gmail.com.";wait.textContent=reply;history.push({role:'user',text:q},{role:'assistant',text:reply});}
+catch(e){wait.textContent="Ara mateix no puc connectar-me. Escriu a l'Àlex a galvezballesteros@gmail.com o per Instagram a @alex_photography_studio."}
+msgs.scrollTop=msgs.scrollHeight}
+document.getElementById('alex-chat-button').onclick=()=>{chat.classList.add('open');input.focus()};
+document.getElementById('alex-chat-close').onclick=()=>chat.classList.remove('open');
+document.getElementById('alex-chat-form').onsubmit=e=>{e.preventDefault();ask(input.value)};
+document.querySelectorAll('#alex-chat .sug button').forEach(b=>b.onclick=()=>ask(b.textContent));
+add("Hola! Soc l'assistent d'Alex Photography Studio. Pregunta'm pels serveis, els productes o com fer una comanda.",'bot');
+})();
+</script>
+
 </body>
 </html>
