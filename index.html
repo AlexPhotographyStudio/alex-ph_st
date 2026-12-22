@@ -592,7 +592,9 @@
     .service-duo img {
       height: 100%;
       aspect-ratio: auto;
+      object-fit: contain;
       margin: 0;
+      background: #ffffff;
     }
 
     .service .index {
@@ -843,8 +845,11 @@
       }
 
       .service-duo img {
+        width: 78%;
         height: auto;
-        aspect-ratio: 4 / 3;
+        aspect-ratio: auto;
+        object-fit: contain;
+        justify-self: center;
       }
 
       .contact-panel { grid-template-columns: 1fr; }
@@ -1665,7 +1670,7 @@ const WORKER_URL="https://alex-web-chat.galvezballesteros6.workers.dev/";
 const PRODUCTS={
  clauers:{name:"Clauers de fusta",aliases:["clauers","clauer","llaveros","llavero"]},
  imants:{name:"Imants de nevera",aliases:["imants de nevera","imants","imant","imanes de nevera","imanes","iman"]},
- posavasos:{name:"Posavasos personalitzats",aliases:["posavasos personalitzats","posavasos","posagots","posagot"]},
+ posavasos:{name:"Posavasos personalitzats",aliases:["posavasos personalitzats","posavasos","posavaso","posavas","posagots","posagot"]},
  edicio:{name:"Edició de fotografies",aliases:["edicio de fotografies","edicio de fotos","edicio de foto","edicions de fotografies","edicions de fotos","edicions","edicio","edicion de fotografias","edicion de fotos","edicion de foto","ediciones de fotografias","ediciones de fotos","ediciones","edicion"]}
 };
 const NUMS={un:1,una:1,uno:1,dos:2,dues:2,tres:3,quatre:4,cuatro:4,cinc:5,cinco:5,sis:6,seis:6,set:7,siete:7,vuit:8,ocho:8,nou:9,nueve:9,deu:10,diez:10,onze:11,once:11,dotze:12,doce:12};
@@ -1729,7 +1734,7 @@ renderCart();
 function normalizeText(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ")}
 function parseCartIntent(message){
  const t=" "+normalizeText(message).replace(/[^a-z0-9]+/g," ")+" ";
- const intent=/\b(afegeix|afegeix me|afegir|posa|posa me|posar|vull|voldria|demano|encarrego|anade|anadir|pon|ponme|quiero|quisiera|pido|encargo|comprar|compra)\b/.test(t);
+ const intent=/\b(afegeix|afegeix me|afegeixme|afegir|afegir me|afegirme|posa|posa me|posame|posar|posar me|posarme|fica|fica me|ficame|ficar|ficar me|ficarme|guarda|guarda me|guardame|guardar|guardar me|guardarme|vull|voldria|demano|encarrego|anade|anademe|anadir|anadirme|pon|ponme|poner|ponerme|mete|meteme|meter|meterme|quiero|quisiera|pido|encargo|comprar|compra)\b/.test(t);
  if(!intent||/\b(no vull|no quiero|no afegeix|no anadas|no posis|no pongas)\b/.test(t))return [];
  const found=[];
  for(const [id,p] of Object.entries(PRODUCTS)){
