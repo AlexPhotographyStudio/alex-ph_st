@@ -575,6 +575,26 @@
       align-self: flex-start;
     }
 
+    /* Clauers i imants comparteixen la mateixa fusta i la mateixa foto */
+    .service-duo {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      gap: 18px;
+    }
+
+    .service-duo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .service-duo img {
+      height: 100%;
+      aspect-ratio: auto;
+      margin: 0;
+    }
+
     .service .index {
       color: #666666;
       font-size: .75rem;
@@ -815,6 +835,16 @@
       .services {
         grid-template-columns: 1fr;
         gap: 25px;
+      }
+
+      .service-duo {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .service-duo img {
+        height: auto;
+        aspect-ratio: 4 / 3;
       }
 
       .contact-panel { grid-template-columns: 1fr; }
@@ -1192,23 +1222,27 @@
 
       <div class="services">
 
-        <article class="service reveal">
-          <div class="index">01 — FET A MÀ</div>
-          <h3>Clauers de fusta</h3>
-          <p>
-            Clauers de fusta fets a mà, amb el nom, un dibuix o el disseny
-            que vulguis gravat amb làser.
-          </p>
-          <button type="button" class="button alex-add-cart" data-product="clauers">Afegir a la cistella</button>
-        </article>
-
-        <article class="service reveal delay-1">
-          <div class="index">02 — PETITS DETALLS</div>
-          <h3>Imants de nevera</h3>
-          <p>
-            Imants personalitzats amb làser, amb noms, frases o dissenys.
-          </p>
-          <button type="button" class="button alex-add-cart" data-product="imants">Afegir a la cistella</button>
+        <article class="service service-duo reveal">
+          <div class="service-duo-text">
+            <div>
+              <div class="index">01 — FET A MÀ</div>
+              <h3>Clauers de fusta</h3>
+              <p>
+                Clauers de fusta fets a mà, amb el nom, un dibuix o el disseny
+                que vulguis gravat amb làser.
+              </p>
+              <button type="button" class="button alex-add-cart" data-product="clauers">Afegir a la cistella</button>
+            </div>
+            <div>
+              <div class="index">02 — PETITS DETALLS</div>
+              <h3>Imants de nevera</h3>
+              <p>
+                Imants personalitzats amb làser, amb noms, frases o dissenys.
+              </p>
+              <button type="button" class="button alex-add-cart" data-product="imants">Afegir a la cistella</button>
+            </div>
+          </div>
+          <img src="assets/fusta-clauers-imants.svg" alt="Rodanxes de fusta amb escorça per als clauers i els imants" loading="lazy">
         </article>
 
         <article class="service reveal delay-2">
