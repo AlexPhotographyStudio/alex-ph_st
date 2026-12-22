@@ -1212,6 +1212,7 @@
             Ajustos i retocs d'imatges per donar-los un acabat diferent
             o adaptar-los a una idea concreta.
           </p>
+          <button type="button" class="button alex-add-cart" data-product="edicio">Afegir a la cistella</button>
         </article>
 
       </div>
@@ -1613,7 +1614,8 @@ const WORKER_URL="https://alex-web-chat.galvezballesteros6.workers.dev/";
 const PRODUCTS={
  clauers:{name:"Clauers de fusta",aliases:["clauers","clauer","llaveros","llavero"]},
  imants:{name:"Imants de nevera",aliases:["imants de nevera","imants","imant","imanes de nevera","imanes","iman"]},
- posavasos:{name:"Posavasos personalitzats",aliases:["posavasos personalitzats","posavasos","posagots","posagot"]}
+ posavasos:{name:"Posavasos personalitzats",aliases:["posavasos personalitzats","posavasos","posagots","posagot"]},
+ edicio:{name:"Edició de fotografies",aliases:["edicio de fotografies","edicio de fotos","edicio de foto","edicions de fotografies","edicions de fotos","edicions","edicio","edicion de fotografias","edicion de fotos","edicion de foto","ediciones de fotografias","ediciones de fotos","ediciones","edicion"]}
 };
 const NUMS={un:1,una:1,uno:1,dos:2,dues:2,tres:3,quatre:4,cuatro:4,cinc:5,cinco:5,sis:6,seis:6,set:7,siete:7,vuit:8,ocho:8,nou:9,nueve:9,deu:10,diez:10,onze:11,once:11,dotze:12,doce:12};
 let cart={};
@@ -1625,7 +1627,7 @@ function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function renderCart(){
  countEl.textContent=cartCount();
  const items=Object.entries(cart).filter(([,q])=>q>0);
- itemsEl.innerHTML=items.length?items.map(([id,q])=>'<div class="row"><b>'+PRODUCTS[id].name+'</b><span class="qty"><button type="button" data-cart-minus="'+id+'" aria-label="Treure un">−</button><span>'+q+'</span><button type="button" data-cart-plus="'+id+'" aria-label="Afegir un">+</button></span></div>').join(''):'<p class="empty">La cistella és buida. Afegeix-hi clauers, imants o posavasos.</p>';
+ itemsEl.innerHTML=items.length?items.map(([id,q])=>'<div class="row"><b>'+PRODUCTS[id].name+'</b><span class="qty"><button type="button" data-cart-minus="'+id+'" aria-label="Treure un">−</button><span>'+q+'</span><button type="button" data-cart-plus="'+id+'" aria-label="Afegir un">+</button></span></div>').join(''):'<p class="empty">La cistella és buida. Afegeix-hi clauers, imants, posavasos o edició de fotografies.</p>';
  itemsEl.querySelectorAll('[data-cart-minus]').forEach(b=>b.onclick=()=>addToCart(b.dataset.cartMinus,-1));
  itemsEl.querySelectorAll('[data-cart-plus]').forEach(b=>b.onclick=()=>addToCart(b.dataset.cartPlus,1));
  saveCart();
