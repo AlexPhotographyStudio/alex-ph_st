@@ -1183,6 +1183,7 @@
             Clauers de fusta fets a mà, amb el nom, un dibuix o el disseny
             que vulguis gravat amb làser.
           </p>
+          <button type="button" class="button alex-add-cart" data-product="clauers">Afegir a la cistella</button>
         </article>
 
         <article class="service reveal delay-1">
@@ -1191,6 +1192,7 @@
           <p>
             Imants personalitzats amb làser, amb noms, frases o dissenys.
           </p>
+          <button type="button" class="button alex-add-cart" data-product="imants">Afegir a la cistella</button>
         </article>
 
         <article class="service reveal delay-2">
@@ -1200,6 +1202,7 @@
             Posavasos amb el gravat que triïs: noms, dates o dissenys
             especials per regalar o per a casa.
           </p>
+          <button type="button" class="button alex-add-cart" data-product="posavasos">Afegir a la cistella</button>
         </article>
 
         <article class="service reveal delay-2">
@@ -1214,10 +1217,9 @@
       </div>
 
       <div style="margin-top:35px" class="reveal">
-        <a class="button"
-           href="mailto:galvezballesteros@gmail.com?subject=Consulta%20sobre%20enc%C3%A0rrec">
-          Consulta un encàrrec ↗
-        </a>
+        <button type="button" class="button" id="alex-cart-open" aria-haspopup="dialog">
+          Cistella (<span id="alex-cart-count">0</span>)
+        </button>
       </div>
 
     </section>
@@ -1543,6 +1545,30 @@
 
 <!-- Assistent IA d'Alex Photography Studio -->
 <style>
+
+/* Cistella */
+.alex-add-cart{margin-top:18px;background:#fff;cursor:pointer}
+#alex-cart-open{background:#fff;cursor:pointer}
+#alex-cart-overlay{position:fixed;inset:0;background:#0008;z-index:9997;display:none}
+#alex-cart-overlay.open{display:block}
+#alex-cart{position:fixed;top:0;right:0;bottom:0;z-index:9998;width:min(420px,100vw);background:#fff;color:#111;border-left:2px solid #111;box-shadow:-18px 0 50px #0004;font-family:Arial,sans-serif;display:none;flex-direction:column}
+#alex-cart.open{display:flex}
+#alex-cart .head{background:#111;color:#fff;padding:15px 17px;display:flex;justify-content:space-between;align-items:center}
+#alex-cart .head b{font-size:17px}#alex-cart .head small{display:block;color:#ddd;margin-top:3px}
+#alex-cart .close{background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
+#alex-cart .body{flex:1;overflow:auto;padding:17px}
+#alex-cart .empty{color:#666;line-height:1.6}
+#alex-cart .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e7e7e7}
+#alex-cart .row b{font-size:15px}
+#alex-cart .qty{display:flex;align-items:center;gap:9px}
+#alex-cart .qty button{width:34px;height:34px;border:1px solid #111;background:#fff;cursor:pointer;font-size:17px}
+#alex-cart label{display:block;margin-top:20px;font-weight:700;font-size:14px}
+#alex-cart textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border:1px solid #bbb;font:inherit;resize:vertical}
+#alex-cart .actions{display:grid;gap:10px;margin-top:20px}
+#alex-cart .actions button{padding:14px;border:2px solid #111;background:#111;color:#fff;font-weight:700;cursor:pointer}
+#alex-cart .actions button.ghost{background:#fff;color:#111}
+#alex-cart .note{color:#666;font-size:13px;line-height:1.6}
+#alex-cart-msg{min-height:20px;font-size:14px}
 #alex-chat-button{position:fixed;right:22px;bottom:22px;z-index:9999;border:2px solid #111;background:#111;color:#fff;border-radius:999px;padding:14px 21px;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px #0003}
 #alex-chat{position:fixed;right:22px;bottom:84px;z-index:9999;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100vh - 118px));background:#fff;border:2px solid #111;display:none;flex-direction:column;box-shadow:0 18px 50px #0004;font-family:Arial,sans-serif;color:#111}
 #alex-chat.open{display:flex}
@@ -1558,6 +1584,22 @@
 #alex-chat form button{border:0;background:#111;color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
 @media(max-width:560px){#alex-chat{right:16px;bottom:78px}#alex-chat-button{right:16px;bottom:16px}}
 </style>
+
+<div id="alex-cart-overlay"></div>
+<section id="alex-cart" role="dialog" aria-modal="true" aria-label="Cistella">
+<div class="head"><div><b>La teva cistella</b><small>Confirma la comanda per correu o Instagram</small></div><button class="close" id="alex-cart-close" aria-label="Tancar">×</button></div>
+<div class="body">
+<div id="alex-cart-items"></div>
+<label for="alex-cart-note">Nota o personalització (opcional)</label>
+<textarea id="alex-cart-note" rows="3" placeholder="Noms, frases o disseny que vols gravar..."></textarea>
+<div class="actions">
+<button type="button" id="alex-cart-email">Confirmar per correu</button>
+<button type="button" class="ghost" id="alex-cart-instagram">Copiar i obrir Instagram</button>
+</div>
+<p id="alex-cart-msg" aria-live="polite"></p>
+<p class="note">Sense pagament a la web. En confirmar, la comanda s'envia per correu o la copies per enganxar-la al DM d'Instagram.</p>
+</div>
+</section>
 <button id="alex-chat-button" aria-label="Obrir el xat">Pregunta'm</button>
 <section id="alex-chat" aria-label="Assistent d'Alex Photography Studio">
 <div class="head"><div><b>Assistent d'alex.</b><small>Serveis, productes i comandes</small></div><button class="close" id="alex-chat-close" aria-label="Tancar">×</button></div>
@@ -1568,17 +1610,121 @@
 <script>
 (function(){
 const WORKER_URL="https://alex-web-chat.galvezballesteros6.workers.dev/";
+const PRODUCTS={
+ clauers:{name:"Clauers de fusta",aliases:["clauers","clauer","llaveros","llavero"]},
+ imants:{name:"Imants de nevera",aliases:["imants de nevera","imants","imant","imanes de nevera","imanes","iman"]},
+ posavasos:{name:"Posavasos personalitzats",aliases:["posavasos personalitzats","posavasos","posagots","posagot"]}
+};
+const NUMS={un:1,una:1,uno:1,dos:2,dues:2,tres:3,quatre:4,cuatro:4,cinc:5,cinco:5,sis:6,seis:6,set:7,siete:7,vuit:8,ocho:8,nou:9,nueve:9,deu:10,diez:10,onze:11,once:11,dotze:12,doce:12};
+let cart={};
+try{cart=JSON.parse(localStorage.getItem("alex-cart-v1")||"{}")||{}}catch(e){cart={}}
+for(const id of Object.keys(cart)){if(!PRODUCTS[id]||!(cart[id]>0))delete cart[id];else cart[id]=Math.min(99,Math.floor(cart[id]))}
+const cartEl=document.getElementById('alex-cart'),overlay=document.getElementById('alex-cart-overlay'),itemsEl=document.getElementById('alex-cart-items'),countEl=document.getElementById('alex-cart-count'),noteEl=document.getElementById('alex-cart-note'),cartMsg=document.getElementById('alex-cart-msg');
+function saveCart(){try{localStorage.setItem("alex-cart-v1",JSON.stringify(cart))}catch(e){}}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){
+ countEl.textContent=cartCount();
+ const items=Object.entries(cart).filter(([,q])=>q>0);
+ itemsEl.innerHTML=items.length?items.map(([id,q])=>'<div class="row"><b>'+PRODUCTS[id].name+'</b><span class="qty"><button type="button" data-cart-minus="'+id+'" aria-label="Treure un">−</button><span>'+q+'</span><button type="button" data-cart-plus="'+id+'" aria-label="Afegir un">+</button></span></div>').join(''):'<p class="empty">La cistella és buida. Afegeix-hi clauers, imants o posavasos.</p>';
+ itemsEl.querySelectorAll('[data-cart-minus]').forEach(b=>b.onclick=()=>addToCart(b.dataset.cartMinus,-1));
+ itemsEl.querySelectorAll('[data-cart-plus]').forEach(b=>b.onclick=()=>addToCart(b.dataset.cartPlus,1));
+ saveCart();
+}
+function addToCart(id,qty){
+ if(!PRODUCTS[id]||!qty)return false;
+ cart[id]=Math.max(0,Math.min(99,(cart[id]||0)+qty));
+ if(!cart[id])delete cart[id];
+ renderCart();return true;
+}
+function openCart(){cartEl.classList.add('open');overlay.classList.add('open')}
+function closeCart(){cartEl.classList.remove('open');overlay.classList.remove('open')}
+document.getElementById('alex-cart-open').onclick=openCart;
+document.getElementById('alex-cart-close').onclick=closeCart;
+overlay.onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+document.querySelectorAll('.alex-add-cart').forEach(b=>b.onclick=()=>{
+ addToCart(b.dataset.product,1);
+ const old=b.textContent;b.textContent='Afegit ✓';b.disabled=true;
+ setTimeout(()=>{b.textContent=old;b.disabled=false},1200);
+});
+function orderText(){
+ const items=Object.entries(cart).filter(([,q])=>q>0);
+ if(!items.length)return null;
+ let text="Hola Àlex! Vull fer aquesta comanda:\n"+items.map(([id,q])=>q+" × "+PRODUCTS[id].name).join("\n");
+ const note=noteEl.value.trim();
+ if(note)text+="\n\nNota o personalització: "+note;
+ return text;
+}
+document.getElementById('alex-cart-email').onclick=()=>{
+ const text=orderText();
+ if(!text){cartMsg.textContent="La cistella és buida.";return}
+ location.href="mailto:galvezballesteros@gmail.com?subject="+encodeURIComponent("Comanda — Alex Photography Studio")+"&body="+encodeURIComponent(text);
+};
+document.getElementById('alex-cart-instagram').onclick=async()=>{
+ const text=orderText();
+ if(!text){cartMsg.textContent="La cistella és buida.";return}
+ try{await navigator.clipboard.writeText(text);cartMsg.textContent="Comanda copiada. Enganxa-la al DM."}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');cartMsg.textContent="Comanda copiada. Enganxa-la al DM."}catch(_){cartMsg.textContent=text}
+  ta.remove();
+ }
+ window.open("https://www.instagram.com/alex_photography_studio/","_blank","noopener");
+};
+renderCart();
+
+function normalizeText(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ")}
+function parseCartIntent(message){
+ const t=" "+normalizeText(message).replace(/[^a-z0-9]+/g," ")+" ";
+ const intent=/\b(afegeix|afegeix me|afegir|posa|posa me|posar|vull|voldria|demano|encarrego|anade|anadir|pon|ponme|quiero|quisiera|pido|encargo|comprar|compra)\b/.test(t);
+ if(!intent||/\b(no vull|no quiero|no afegeix|no anadas|no posis|no pongas)\b/.test(t))return [];
+ const found=[];
+ for(const [id,p] of Object.entries(PRODUCTS)){
+  let best=null;
+  for(const alias of p.aliases){
+   const a=normalizeText(alias);
+   let m=t.match(new RegExp("\\b(\\d+|"+Object.keys(NUMS).join("|")+")\\s+(?:unitats?\\s+(?:de\\s+)?|unidades?\\s+(?:de\\s+)?)?"+a+"\\b"));
+   if(!m)m=t.match(new RegExp("\\b"+a+"\\s*(?:x|per|por)\\s*(\\d+)\\b"));
+   if(!m&&new RegExp("\\b"+a+"\\b").test(t))m=[null,null];
+   if(m){best=m[1]?(NUMS[m[1]]||parseInt(m[1],10)):1;break}
+  }
+  if(best)found.push({product:id,qty:Math.max(1,Math.min(99,best))});
+ }
+ return found;
+}
+function applyCartActions(actions){
+ if(!Array.isArray(actions))return [];
+ const done=[];
+ for(const a of actions){
+  if(a&&a.type==="add_to_cart"&&PRODUCTS[a.product]){
+   const qty=Math.max(1,Math.min(99,parseInt(a.qty,10)||1));
+   if(addToCart(a.product,qty))done.push({product:a.product,qty});
+  }
+ }
+ return done;
+}
+function addedText(done){return "Fet! He afegit a la cistella: "+done.map(a=>a.qty+" × "+PRODUCTS[a.product].name).join(", ")+"."}
+
 const chat=document.getElementById('alex-chat'),msgs=document.getElementById('alex-chat-msgs'),input=document.getElementById('alex-chat-input'),history=[];
 function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 async function ask(q){q=q.trim();if(!q)return;add(q,'user');input.value='';const wait=add('Un moment...','bot');
-try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history})});const d=await r.json();const reply=d.reply||"Ara mateix no puc respondre. Escriu a l'Àlex a galvezballesteros@gmail.com.";wait.textContent=reply;history.push({role:'user',text:q},{role:'assistant',text:reply});}
-catch(e){wait.textContent="Ara mateix no puc connectar-me. Escriu a l'Àlex a galvezballesteros@gmail.com o per Instagram a @alex_photography_studio."}
+const parsed=parseCartIntent(q);
+try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history,cart})});const d=await r.json();let reply=d.reply||"Ara mateix no puc respondre. Escriu a l'Àlex a galvezballesteros@gmail.com.";
+let done=applyCartActions(d.actions);
+if(!done.length&&parsed.length)done=parsed.filter(a=>addToCart(a.product,a.qty));
+if(done.length&&!/cistella/i.test(reply))reply=addedText(done);
+else if(done.length&&!/(afegit|anadido|añadido)/i.test(reply))reply=reply+"\n"+addedText(done);
+wait.textContent=reply;history.push({role:'user',text:q},{role:'assistant',text:reply});}
+catch(e){
+ if(parsed.length){const done=parsed.filter(a=>addToCart(a.product,a.qty));wait.textContent=addedText(done);history.push({role:'user',text:q},{role:'assistant',text:wait.textContent});}
+ else wait.textContent="Ara mateix no puc connectar-me. Escriu a l'Àlex a galvezballesteros@gmail.com o per Instagram a @alex_photography_studio.";
+}
 msgs.scrollTop=msgs.scrollHeight}
 document.getElementById('alex-chat-button').onclick=()=>{chat.classList.add('open');input.focus()};
 document.getElementById('alex-chat-close').onclick=()=>chat.classList.remove('open');
 document.getElementById('alex-chat-form').onsubmit=e=>{e.preventDefault();ask(input.value)};
 document.querySelectorAll('#alex-chat .sug button').forEach(b=>b.onclick=()=>ask(b.textContent));
-add("Hola! Soc l'assistent d'Alex Photography Studio. Pregunta'm pels serveis, els productes o com fer una comanda.",'bot');
+add("Hola! Soc l'assistent d'Alex Photography Studio. Pregunta'm pels serveis, els productes o com fer una comanda. També em pots demanar que afegeixi productes a la cistella.",'bot');
 })();
 </script>
 
