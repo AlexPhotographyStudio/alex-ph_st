@@ -557,6 +557,22 @@
     .service {
       border-top: 2px solid var(--ink);
       padding: 24px 10px 10px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      margin: 6px 0 18px;
+      background: var(--soft);
+    }
+
+    .service .alex-add-cart {
+      margin-top: auto;
+      align-self: flex-start;
     }
 
     .service .index {
@@ -1202,6 +1218,7 @@
             Posavasos amb el gravat que triïs: noms, dates o dissenys
             especials per regalar o per a casa.
           </p>
+          <img src="assets/posavasos.svg" alt="Posavasos de fusta recolzats en un got de vidre" loading="lazy">
           <button type="button" class="button alex-add-cart" data-product="posavasos">Afegir a la cistella</button>
         </article>
 
