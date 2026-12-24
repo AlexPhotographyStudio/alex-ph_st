@@ -646,17 +646,23 @@
       }
 
       .service-duo img {
-        width: 100%;
+        width: auto;
+        max-width: 100%;
         height: 260px;
         object-fit: contain;
         align-self: end;
-        background: var(--soft);
+        justify-self: center;
+        background: transparent;
       }
 
       .service:not(.service-duo) img {
+        width: auto;
+        max-width: 100%;
         height: 260px;
         aspect-ratio: auto;
         object-fit: contain;
+        background: transparent;
+        align-self: center;
         margin-top: auto;
         margin-bottom: 18px;
       }
@@ -1743,9 +1749,9 @@
 #alex-chat .head{background:#111;color:#fff;padding:15px 17px;display:flex;justify-content:space-between;align-items:center}
 #alex-chat .head b{font-size:17px}#alex-chat .head small{display:block;color:#ddd;margin-top:3px}
 #alex-chat .close{background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
-#alex-chat .msgs{flex:1;overflow:auto;padding:15px;background:#f4f4f4}
-#alex-chat .msg{max-width:86%;padding:10px 12px;margin:0 0 9px;line-height:1.4;font-size:14px;white-space:pre-wrap}
-#alex-chat .bot{background:#fff;border:1px solid #bbb}#alex-chat .user{background:#111;color:#fff;margin-left:auto}
+#alex-chat .msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:15px;background:#f4f4f4}
+#alex-chat .msg{max-width:86%;padding:10px 12px;margin:0 0 9px;line-height:1.4;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#alex-chat .bot{background:#fff;border:1px solid #bbb}#alex-chat .msg a{color:inherit;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}#alex-chat .user{background:#111;color:#fff;margin-left:auto}
 #alex-chat .sug{display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px;border-top:1px solid #ddd;background:#fff}
 #alex-chat .sug button{border:1px solid #111;background:#fff;border-radius:999px;padding:6px 9px;cursor:pointer;font-size:13px}
 #alex-chat form{display:flex;border-top:2px solid #111}#alex-chat input{flex:1;border:0;padding:14px;font-size:15px;outline:none;min-width:0}
@@ -1946,7 +1952,8 @@ function applyCartActions(actions){
 function addedText(done){return "Fet! He afegit a la cistella: "+done.map(a=>a.qty+" × "+PRODUCTS[a.product].name).join(", ")+"."}
 
 const chat=document.getElementById('alex-chat'),msgs=document.getElementById('alex-chat-msgs'),input=document.getElementById('alex-chat-input'),history=[];
-function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function setMsg(el,t){el.textContent='';const parts=String(t).split(/(https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g);parts.forEach(part=>{if(/^(https?:\/\/|www\.)/.test(part)){const a=document.createElement('a');a.href=part.startsWith('www.')?'https://'+part:part;a.target='_blank';a.rel='noopener';a.textContent=part.includes('whatsapp.com/channel')?'Canal de WhatsApp':part;el.appendChild(a)}else if(/^[\w.+-]+@[\w-]+\.[\w.-]+$/.test(part)){const a=document.createElement('a');a.href='mailto:'+part;a.textContent=part;el.appendChild(a)}else el.appendChild(document.createTextNode(part))})}
+function add(t,who){const d=document.createElement('div');d.className='msg '+who;setMsg(d,t);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 async function ask(q){q=q.trim();if(!q)return;add(q,'user');input.value='';
 const local=localReply(q);
 if(local){add(local,'bot');history.push({role:'user',text:q},{role:'assistant',text:local});return}
@@ -1956,10 +1963,10 @@ try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'appli
 let done=applyCartActions(d.actions);
 if(!done.length&&parsed.length)done=parsed.filter(a=>addToCart(a.product,a.qty));
 if(done.length)reply=addedText(done)+"\nQuan vulguis, obre la cistella i confirma la comanda per correu o per Instagram.";
-wait.textContent=reply;history.push({role:'user',text:q},{role:'assistant',text:reply});}
+setMsg(wait,reply);history.push({role:'user',text:q},{role:'assistant',text:reply});}
 catch(e){
- if(parsed.length){const done=parsed.filter(a=>addToCart(a.product,a.qty));wait.textContent=addedText(done);history.push({role:'user',text:q},{role:'assistant',text:wait.textContent});}
- else wait.textContent="Ara mateix no puc connectar-me. Escriu a l'Àlex a galvezballesteros@gmail.com o per Instagram a @alex_photography_studio.";
+ if(parsed.length){const done=parsed.filter(a=>addToCart(a.product,a.qty));setMsg(wait,addedText(done));history.push({role:'user',text:q},{role:'assistant',text:wait.textContent});}
+ else setMsg(wait,"Ara mateix no puc connectar-me. Escriu a l'Àlex a galvezballesteros@gmail.com o per Instagram a @alex_photography_studio.");
 }
 msgs.scrollTop=msgs.scrollHeight}
 document.getElementById('alex-chat-button').onclick=()=>{chat.classList.add('open');input.focus()};
