@@ -486,6 +486,15 @@
       font-weight: 650;
     }
 
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      align-items: center;
+    }
+
+    .action-links .text-link { margin-top: 18px; }
+
     /* FOTOGRAFIA */
 
     .photo-grid {
@@ -616,6 +625,46 @@
       line-height: 1.75;
     }
 
+    /* Serveis en ordinador: blocs alineats i botons a la mateixa alçada */
+    @media (min-width: 801px) {
+      .services { align-items: stretch; }
+
+      .service-duo {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .service-duo-text {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+        gap: 28px;
+      }
+
+      .service-duo-text > div {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-duo img {
+        width: 100%;
+        height: 260px;
+        object-fit: contain;
+        align-self: end;
+        background: var(--soft);
+      }
+
+      .service:not(.service-duo) img {
+        height: 260px;
+        aspect-ratio: auto;
+        object-fit: contain;
+        margin-top: auto;
+        margin-bottom: 18px;
+      }
+
+      .service:not(.service-duo) .alex-add-cart { margin-top: 0; }
+      .service:last-child .alex-add-cart { margin-top: auto; }
+    }
+
     /* CONTACTE */
 
     .contact-panel {
@@ -646,6 +695,13 @@
     .contact-panel .button:hover {
       background: #ffffff;
       color: #080808;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
     }
 
     /* ALECS */
@@ -1113,10 +1169,18 @@
             </p>
           </div>
 
-          <a class="text-link"
-             href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Escrits">
-            Proposa un escrit ↗
-          </a>
+          <div class="action-links">
+            <a class="text-link"
+               href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Escrits">
+              Proposa un escrit per correu ↗
+            </a>
+            <a class="text-link"
+               href="https://www.instagram.com/alex_photography_studio/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Per Instagram ↗
+            </a>
+          </div>
 
         </article>
 
@@ -1131,10 +1195,18 @@
             </p>
           </div>
 
-          <a class="text-link"
-             href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Poesia">
-            Comparteix poesia ↗
-          </a>
+          <div class="action-links">
+            <a class="text-link"
+               href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20-%20Poesia">
+              Comparteix poesia per correu ↗
+            </a>
+            <a class="text-link"
+               href="https://www.instagram.com/alex_photography_studio/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Per Instagram ↗
+            </a>
+          </div>
 
         </article>
 
@@ -1197,10 +1269,18 @@
           </p>
         </div>
 
-        <a class="button dark"
-           href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20fotogr%C3%A0fica">
-          Envia la teva foto ↗
-        </a>
+        <div class="action-links">
+          <a class="button dark"
+             href="mailto:galvezballesteros@gmail.com?subject=Col·laboraci%C3%B3%20fotogr%C3%A0fica">
+            Envia la teva foto per correu ↗
+          </a>
+          <a class="button"
+             href="https://www.instagram.com/alex_photography_studio/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Per Instagram ↗
+          </a>
+        </div>
 
       </div>
 
@@ -1294,14 +1374,34 @@
 
         <div>
           <p>
-            Per col·laborar amb els escrits, compartir fotografies, consultar
-            un encàrrec o simplement fer una pregunta, pots contactar amb mi
-            directament per correu electrònic.
+            Per consultar un encàrrec o fer una pregunta, pots contactar amb mi
+            per correu electrònic o per missatge directe a Instagram.
           </p>
 
-          <a class="button" href="mailto:galvezballesteros@gmail.com">
-            Escriu-me un correu ↗
-          </a>
+          <p>
+            I si vols estar al dia de les novetats, segueix el meu canal de
+            WhatsApp, on publico els nous serveis, productes i projectes.
+          </p>
+
+          <div class="contact-actions">
+            <a class="button" href="mailto:galvezballesteros@gmail.com">
+              Escriu-me un correu ↗
+            </a>
+
+            <a class="button"
+               href="https://www.instagram.com/alex_photography_studio/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Instagram ↗
+            </a>
+
+            <a class="button"
+               href="https://whatsapp.com/channel/0029VbDxr3gATRSsOawISY0q"
+               target="_blank"
+               rel="noopener noreferrer">
+              Canal de WhatsApp ↗
+            </a>
+          </div>
         </div>
 
       </div>
@@ -1406,6 +1506,15 @@
            target="_blank"
            rel="noopener noreferrer">
           @alex_photography_studio ↗
+        </a>
+      </p>
+
+      <p>
+        Canal de WhatsApp:
+        <a href="https://whatsapp.com/channel/0029VbDxr3gATRSsOawISY0q"
+           target="_blank"
+           rel="noopener noreferrer">
+          Segueix les novetats ↗
         </a>
       </p>
     </div>
@@ -1626,6 +1735,8 @@
 #alex-cart .actions button.ghost{background:#fff;color:#111}
 #alex-cart .note{color:#666;font-size:13px;line-height:1.6}
 #alex-cart-msg{min-height:20px;font-size:14px}
+#alex-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:10000;background:#111;color:#fff;border:2px solid #111;padding:12px 18px;font:600 14px Arial,sans-serif;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+#alex-toast.show{opacity:1;transform:translate(-50%,0)}
 #alex-chat-button{position:fixed;right:22px;bottom:22px;z-index:9999;border:2px solid #111;background:#111;color:#fff;border-radius:999px;padding:14px 21px;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px #0003}
 #alex-chat{position:fixed;right:22px;bottom:84px;z-index:9999;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100vh - 118px));background:#fff;border:2px solid #111;display:none;flex-direction:column;box-shadow:0 18px 50px #0004;font-family:Arial,sans-serif;color:#111}
 #alex-chat.open{display:flex}
@@ -1657,11 +1768,12 @@
 <p class="note">Sense pagament a la web. En confirmar, la comanda s'envia per correu o la copies per enganxar-la al DM d'Instagram.</p>
 </div>
 </section>
+<div id="alex-toast" role="status" aria-live="polite"></div>
 <button id="alex-chat-button" aria-label="Obrir el xat">Pregunta'm</button>
 <section id="alex-chat" aria-label="Assistent d'Alex Photography Studio">
 <div class="head"><div><b>Assistent d'alex.</b><small>Serveis, productes i comandes</small></div><button class="close" id="alex-chat-close" aria-label="Tancar">×</button></div>
 <div class="msgs" id="alex-chat-msgs"></div>
-<div class="sug"><button>Quins serveis ofereixes?</button><button>Com faig una comanda?</button><button>Quines novetats hi ha a la web?</button></div>
+<div class="sug"><button>Quins serveis ofereixes?</button><button>Com faig una comanda?</button><button>On puc veure les novetats?</button></div>
 <form id="alex-chat-form"><input id="alex-chat-input" autocomplete="off" maxlength="500" placeholder="Escriu la teva pregunta..."><button>Enviar</button></form>
 </section>
 <script>
@@ -1671,7 +1783,7 @@ const PRODUCTS={
  clauers:{name:"Clauers de fusta",aliases:["clauers","clauer","llaveros","llavero"]},
  imants:{name:"Imants de nevera",aliases:["imants de nevera","imants","imant","imanes de nevera","imanes","iman"]},
  posavasos:{name:"Posavasos personalitzats",aliases:["posavasos personalitzats","posavasos","posavaso","posavas","posagots","posagot"]},
- edicio:{name:"Edició de fotografies",aliases:["edicio de fotografies","edicio de fotos","edicio de foto","edicions de fotografies","edicions de fotos","edicions","edicio","edicion de fotografias","edicion de fotos","edicion de foto","ediciones de fotografias","ediciones de fotos","ediciones","edicion"]}
+ edicio:{name:"Edició de fotografies",aliases:["edicio de fotografies","edicio de fotos","edicio de foto","edicio fotografica","edicions de fotografies","edicions de fotos","retoc de fotografies","retoc de fotos","retoc fotografic","editar fotografies","editar fotos","edicions","edicio","edicion de fotografias","edicion de fotos","edicion de foto","edicion fotografica","ediciones de fotografias","ediciones de fotos","retoque de fotografias","retoque de fotos","retoque fotografico","editar fotografias","ediciones","edicion"]}
 };
 const NUMS={un:1,una:1,uno:1,dos:2,dues:2,tres:3,quatre:4,cuatro:4,cinc:5,cinco:5,sis:6,seis:6,set:7,siete:7,vuit:8,ocho:8,nou:9,nueve:9,deu:10,diez:10,onze:11,once:11,dotze:12,doce:12};
 let cart={};
@@ -1713,10 +1825,43 @@ function orderText(){
  if(note)text+="\n\nNota o personalització: "+note;
  return text;
 }
+let toastTimer=null;
+function showToast(text){
+ const toast=document.getElementById('alex-toast');
+ toast.textContent=text;toast.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),4200);
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  ta.remove();return ok;
+ }
+}
+function isDesktop(){return window.matchMedia('(min-width: 801px) and (pointer: fine)').matches}
+async function openEmail(to,subject,body){
+ const copied=await copyText("Per a: "+to+"\nAssumpte: "+subject+(body?"\n\n"+body:""));
+ if(isDesktop()){
+  const url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(to)+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body||"");
+  window.open(url,"_blank","noopener");
+  showToast(copied?"S'ha copiat el correu. Si no fas servir Gmail, enganxa'l al teu correu.":"S'ha obert Gmail per enviar el correu.");
+ }else{
+  location.href="mailto:"+to+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body||"");
+ }
+}
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+ a.addEventListener('click',e=>{
+  if(!isDesktop())return;
+  e.preventDefault();
+  const url=new URL(a.href);
+  openEmail(decodeURIComponent(url.pathname),url.searchParams.get('subject')||"",url.searchParams.get('body')||"");
+ });
+});
 document.getElementById('alex-cart-email').onclick=()=>{
  const text=orderText();
  if(!text){cartMsg.textContent="La cistella és buida.";return}
- location.href="mailto:galvezballesteros@gmail.com?subject="+encodeURIComponent("Comanda — Alex Photography Studio")+"&body="+encodeURIComponent(text);
+ openEmail("galvezballesteros@gmail.com","Comanda — Alex Photography Studio",text);
 };
 document.getElementById('alex-cart-instagram').onclick=async()=>{
  const text=orderText();
@@ -1732,10 +1877,7 @@ document.getElementById('alex-cart-instagram').onclick=async()=>{
 renderCart();
 
 function normalizeText(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ")}
-function parseCartIntent(message){
- const t=" "+normalizeText(message).replace(/[^a-z0-9]+/g," ")+" ";
- const intent=/\b(afegeix|afegeix me|afegeixme|afegir|afegir me|afegirme|posa|posa me|posame|posar|posar me|posarme|fica|fica me|ficame|ficar|ficar me|ficarme|guarda|guarda me|guardame|guardar|guardar me|guardarme|vull|voldria|demano|encarrego|anade|anademe|anadir|anadirme|pon|ponme|poner|ponerme|mete|meteme|meter|meterme|quiero|quisiera|pido|encargo|comprar|compra)\b/.test(t);
- if(!intent||/\b(no vull|no quiero|no afegeix|no anadas|no posis|no pongas)\b/.test(t))return [];
+function findProducts(t){
  const found=[];
  for(const [id,p] of Object.entries(PRODUCTS)){
   let best=null;
@@ -1749,6 +1891,46 @@ function parseCartIntent(message){
   if(best)found.push({product:id,qty:Math.max(1,Math.min(99,best))});
  }
  return found;
+}
+function parseCartIntent(message){
+ const t=" "+normalizeText(message).replace(/[^a-z0-9]+/g," ")+" ";
+ const explicit=/\b(afegeix|afegeix me|afegeixme|afegeix ho|afegir|afegir me|afegirme|afegir ho|posa|posa me|posame|posa ho|posar|posar me|posarme|posar ho|fica|fica me|ficame|fica ho|ficar|ficar me|ficarme|ficar ho|guarda|guarda me|guardame|guarda ho|guardar|guardar me|guardarme|guardar ho|apunta|apunta me|apuntame|apuntar|apuntar me|anade|anademe|anadir|anadirme|pon|ponme|poner|ponerme|mete|meteme|meter|meterme|apuntame|apuntar)\b/.test(t);
+ const intent=explicit||/\b(vull|voldria|m agradaria|necessito|demano|demanar|encarrego|encarregar|reserva|reservar|comprar|compra|quiero|quisiera|me gustaria|necesito|pido|pedir|encargo|encargar|reservar)\b/.test(t);
+ const infoQuestion=/\b(quant|quants|quantes|cuanto|cuantos|cuantas|preu|precio|val|vale|valen|que es|que son|com es|como es|com funciona|como funciona)\b/.test(t);
+ if(!intent||(infoQuestion&&!explicit)||/\b(no vull|no quiero|no afegeix|no anadas|no posis|no pongas|no ho afegeixis|no lo anadas)\b/.test(t))return [];
+ return findProducts(t);
+}
+function parseRemoveIntent(message){
+ const t=" "+normalizeText(message).replace(/[^a-z0-9]+/g," ")+" ";
+ if(!/\b(treu|treu me|treure|elimina|eliminar|esborra|esborrar|quita|quitame|quitar|elimina|eliminar|borra|borrar)\b/.test(t))return [];
+ return findProducts(t);
+}
+function cartSummary(){
+ const items=Object.entries(cart).filter(([,q])=>q>0);
+ if(!items.length)return "La cistella és buida.";
+ return "A la cistella hi tens: "+items.map(([id,q])=>q+" × "+PRODUCTS[id].name).join(", ")+".";
+}
+function localReply(message){
+ const t=" "+normalizeText(message).replace(/[^a-z0-9]+/g," ")+" ";
+ const remove=parseRemoveIntent(message);
+ if(remove.length){
+  const done=[];
+  for(const a of remove){const qty=Math.min(cart[a.product]||0,a.qty);if(qty&&addToCart(a.product,-qty))done.push({product:a.product,qty})}
+  if(done.length)return "Fet! He tret de la cistella: "+done.map(a=>a.qty+" × "+PRODUCTS[a.product].name).join(", ")+".\n"+cartSummary();
+  return "Això no hi era a la cistella. "+cartSummary();
+ }
+ const add=parseCartIntent(message);
+ if(add.length){
+  const done=add.filter(a=>addToCart(a.product,a.qty));
+  return addedText(done)+"\nQuan vulguis, obre la cistella i confirma la comanda per correu o per Instagram.";
+ }
+ if(/\b(que hi ha|que tinc|que hay|que tengo).*\bcistella\b/.test(t)||/\bcistella\b.*\b(que hi ha|que tinc|que hay|que tengo)\b/.test(t))return cartSummary();
+ if(/\b(whatsapp|novetats|novedades|noticias|noticies)\b/.test(t))return "Les novetats les publico sobretot al canal de WhatsApp: https://whatsapp.com/channel/0029VbDxr3gATRSsOawISY0q\nTambé les pots veure a Instagram, a @alex_photography_studio. El canal de WhatsApp és per seguir les novetats; per parlar amb l'Àlex, fes servir el correu o el missatge directe d'Instagram.";
+ if(/\b(com faig|com puc fer|com es fa|como hago|como puedo hacer|como se hace)\b.*\b(comanda|pedido|encarrec|encargo)\b/.test(t)||/\b(fer una comanda|hacer un pedido|comprar|encarregar|encargar)\b/.test(t))return "És fàcil: afegeix a la cistella els serveis que vulguis —clauers de fusta, imants de nevera, posavasos personalitzats o edició de fotografies— amb el botó «Afegir a la cistella» o demanant-m'ho aquí mateix.\nDesprés obre la cistella, escriu la nota o personalització si en tens, i confirma la comanda per correu o copiant-la per enganxar-la al missatge directe d'Instagram. No hi ha pagament a la web.";
+ if(/\b(contacte|contactar|contacto|parlar amb|hablar con|correu|correo|email|instagram)\b/.test(t))return "Pots parlar amb l'Àlex per correu, a galvezballesteros@gmail.com, o per missatge directe a Instagram, a @alex_photography_studio.\nEl canal de WhatsApp és només per seguir les novetats, no per contactar-hi.";
+ if(/\b(serveis|servicios|productes|productos|ofereixes|ofreces|que fas|que haces)\b/.test(t))return "Els serveis són quatre: clauers de fusta fets a mà, imants de nevera personalitzats, posavasos personalitzats i edició de fotografies.\nTots quatre es poden afegir a la cistella, també demanant-m'ho aquí. Per exemple: «Afegeix-me una edició de fotos».";
+ if(/\b(preu|preus|precio|precios|quant val|cuanto vale|cuanto cuesta)\b/.test(t))return "A la web no hi ha els preus publicats. Afegeix el servei a la cistella i confirma la comanda per correu o Instagram, i l'Àlex et confirmarà el preu abans de fer res.";
+ return null;
 }
 function applyCartActions(actions){
  if(!Array.isArray(actions))return [];
@@ -1765,13 +1947,15 @@ function addedText(done){return "Fet! He afegit a la cistella: "+done.map(a=>a.q
 
 const chat=document.getElementById('alex-chat'),msgs=document.getElementById('alex-chat-msgs'),input=document.getElementById('alex-chat-input'),history=[];
 function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-async function ask(q){q=q.trim();if(!q)return;add(q,'user');input.value='';const wait=add('Un moment...','bot');
+async function ask(q){q=q.trim();if(!q)return;add(q,'user');input.value='';
+const local=localReply(q);
+if(local){add(local,'bot');history.push({role:'user',text:q},{role:'assistant',text:local});return}
+const wait=add('Un moment...','bot');
 const parsed=parseCartIntent(q);
 try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history,cart})});const d=await r.json();let reply=d.reply||"Ara mateix no puc respondre. Escriu a l'Àlex a galvezballesteros@gmail.com.";
 let done=applyCartActions(d.actions);
 if(!done.length&&parsed.length)done=parsed.filter(a=>addToCart(a.product,a.qty));
-if(done.length&&!/cistella/i.test(reply))reply=addedText(done);
-else if(done.length&&!/(afegit|anadido|añadido)/i.test(reply))reply=reply+"\n"+addedText(done);
+if(done.length)reply=addedText(done)+"\nQuan vulguis, obre la cistella i confirma la comanda per correu o per Instagram.";
 wait.textContent=reply;history.push({role:'user',text:q},{role:'assistant',text:reply});}
 catch(e){
  if(parsed.length){const done=parsed.filter(a=>addToCart(a.product,a.qty));wait.textContent=addedText(done);history.push({role:'user',text:q},{role:'assistant',text:wait.textContent});}
@@ -1782,7 +1966,7 @@ document.getElementById('alex-chat-button').onclick=()=>{chat.classList.add('ope
 document.getElementById('alex-chat-close').onclick=()=>chat.classList.remove('open');
 document.getElementById('alex-chat-form').onsubmit=e=>{e.preventDefault();ask(input.value)};
 document.querySelectorAll('#alex-chat .sug button').forEach(b=>b.onclick=()=>ask(b.textContent));
-add("Hola! Soc l'assistent d'Alex Photography Studio. Pregunta'm pels serveis, els productes o com fer una comanda. També em pots demanar que afegeixi productes a la cistella.",'bot');
+add("Hola! Soc l'assistent d'Alex Photography Studio. Pregunta'm pels serveis o com fer una comanda. També em pots demanar que afegeixi a la cistella clauers, imants, posavasos o edició de fotografies.",'bot');
 })();
 </script>
 
